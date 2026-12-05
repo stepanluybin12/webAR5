@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111313">
+  <meta name="description" content="Сцена Three.js с размещением объекта на поверхности, управлением моделью и HDRI-освещением.">
+  <title>WebAR Studio · Практическая № 5</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> WebAR Studio</div>
+    <p>Практическая работа № 5</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Объект в пространстве</h1>
+      <p>Настройте модель и разместите её на поверхности в AR.</p>
+    </section>
+    <div class="workspace">
+      <section class="viewport" aria-label="Просмотр модели">
+        <div id="view"></div>
+        <span class="viewer-label">3D-предпросмотр</span>
+        <p id="preview-status" class="view-status" role="status">Загружается сцена…</p>
+        <button id="reset-camera" class="ghost camera-button" type="button" disabled>Сбросить вид</button>
+      </section>
+      <aside class="inspector" aria-label="Настройки и действия">
+        <div id="inspector-slot"></div>
+        <div class="ar-entry">
+          <button id="enter-ar" type="button" class="primary" disabled>Запустить AR</button>
+          <p id="ar-availability" role="status">Проверяем поддержку WebXR…</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="xr-overlay" hidden>
+    <p id="ar-status" class="ar-status" role="status"></p>
+    <div class="ar-bottom" data-xr-ui>
+      <div id="overlay-controls"></div>
+      <div class="ar-actions">
+        <button id="reposition" class="ghost" type="button" disabled>Переставить</button>
+        <button id="exit-ar" class="ghost" type="button">Выйти из AR</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="object-controls" aria-labelledby="inspector-heading">
+    <h2 id="inspector-heading">Настройки объекта</h2>
+    <fieldset id="object-fields" disabled>
+      <label class="field-label" for="model">Модель</label>
+      <select id="model">
+        <option value="lamp">Настольная лампа</option>
+        <option value="vase">Керамическая ваза</option>
+        <option value="stool">Табурет</option>
+      </select>
+      <div class="field-label" id="color-label">Цвет</div>
+      <div class="swatches" role="group" aria-labelledby="color-label">
+        <button type="button" class="swatch" data-color="#78bca9" aria-label="Мятный" title="Мятный" aria-pressed="true" style="--swatch:#78bca9"></button>
+        <button type="button" class="swatch" data-color="#c47557" aria-label="Терракотовый" title="Терракотовый" aria-pressed="false" style="--swatch:#c47557"></button>
+        <button type="button" class="swatch" data-color="#8298c2" aria-label="Голубой" title="Голубой" aria-pressed="false" style="--swatch:#8298c2"></button>
+        <button type="button" class="swatch" data-color="#dfcb9c" aria-label="Песочный" title="Песочный" aria-pressed="false" style="--swatch:#dfcb9c"></button>
+      </div>
+      <label class="field-label" for="rotation">Поворот <output id="angle" for="rotation">0°</output></label>
+      <input id="rotation" type="range" min="0" max="359" value="0">
+    </fieldset>
+  </section>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
